@@ -44,9 +44,10 @@ Window shortcuts will not work until that permission is granted.
 - `Option` + `Right`: right half; press again from the right half to move to the monitor on the right
 - `Option` + `Up`: top half
 - `Option` + `Down`: bottom half
-- `Option` + `F`: maximize; press again to restore the previous size
+- `Option` + `F` or `Control` + `Option` + `F`: maximize; press again to restore the previous size
 - `Option` + `1`: reload Hammerspoon config
-- `Option` + `S`: open or focus Ghostty
+- `Option` + `S` or `Control` + `Option` + `S`: open or focus ChatGPT
+- `Option` + `Q` or `Control` + `Option` + `Q`: open or focus Ghostty
 - `Option` + `Space`: open or focus Google Chrome
 
 ## Files

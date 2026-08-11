@@ -4,6 +4,7 @@ hs.autoLaunch(true)
 hs.ipc.cliInstall()
 
 local hyper = { "alt" }
+local fallbackHyper = { "ctrl", "alt" }
 local unitTolerance = 0.03
 
 local units = {
@@ -103,23 +104,37 @@ local function toggleFocusedWindowMaximized()
   window:moveToUnit(units.full)
 end
 
-local function focusApp(name)
+local function focusApp(name, bundleID)
   return function()
-    local ok = hs.application.launchOrFocus(name)
+    local ok = false
+    if bundleID and hs.application.launchOrFocusByBundleID then
+      ok = hs.application.launchOrFocusByBundleID(bundleID)
+    end
+    if not ok then
+      ok = hs.application.launchOrFocus(name)
+    end
     if not ok then
       hs.alert.show("Could not open " .. name)
     end
   end
 end
 
+local focusGhostty = focusApp("Ghostty", "com.mitchellh.ghostty")
+local focusChrome = focusApp("Google Chrome", "com.google.Chrome")
+local focusChatGPT = focusApp("ChatGPT", "com.openai.codex")
+
 hs.hotkey.bind(hyper, "left", moveFocusedWindowHorizontally("left"))
 hs.hotkey.bind(hyper, "right", moveFocusedWindowHorizontally("right"))
 hs.hotkey.bind(hyper, "up", moveFocusedWindow(units.top))
 hs.hotkey.bind(hyper, "down", moveFocusedWindow(units.bottom))
 hs.hotkey.bind(hyper, "f", toggleFocusedWindowMaximized)
+hs.hotkey.bind(fallbackHyper, "f", toggleFocusedWindowMaximized)
 hs.hotkey.bind(hyper, "1", hs.reload)
 
-hs.hotkey.bind(hyper, "s", focusApp("Ghostty"))
-hs.hotkey.bind(hyper, "space", focusApp("Google Chrome"))
+hs.hotkey.bind(hyper, "s", focusChatGPT)
+hs.hotkey.bind(fallbackHyper, "s", focusChatGPT)
+hs.hotkey.bind(hyper, "q", focusGhostty)
+hs.hotkey.bind(fallbackHyper, "q", focusGhostty)
+hs.hotkey.bind(hyper, "space", focusChrome)
 
 hs.alert.show("Hammerspoon config loaded")
