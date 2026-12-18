@@ -56,6 +56,9 @@ Window shortcuts will not work until that permission is granted.
 `autosync/install.sh` makes a Mac commit, rebase and push `~/dev/rl-bootcamp` (branch `harrison`) and
 `~/dev/ARENA_materials` (branch `main`) every 30 minutes. Run it once on each Mac.
 
+- It pulls on every run, even when there is nothing to commit. It also pulls this repo (fast-forward only), so script changes
+  reach each Mac by themselves.
+- `autosync/progress.py` rewrites the progress table in both READMEs from which ARENA exercises pass in the saved notebooks.
 - It never force-pushes. On a conflict it backs out, keeps your commits and shows a notification.
 - It won't commit files over 50 MB or anything that looks like an API key.
 - Log: `~/Library/Logs/git-autosync.log`. Sync now: `autosync/autosync.sh`. Turn off: `autosync/install.sh --uninstall`.
