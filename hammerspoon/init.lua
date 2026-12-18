@@ -122,6 +122,7 @@ end
 local focusGhostty = focusApp("Ghostty", "com.mitchellh.ghostty")
 local focusChrome = focusApp("Google Chrome", "com.google.Chrome")
 local focusVSCode = focusApp("Visual Studio Code", "com.microsoft.VSCode")
+local focusChatGPT = focusApp("ChatGPT", "com.openai.codex")
 local focusClaude = focusApp("Claude", "com.anthropic.claudefordesktop")
 
 hs.hotkey.bind(hyper, "left", moveFocusedWindowHorizontally("left"))
@@ -134,6 +135,8 @@ hs.hotkey.bind(hyper, "1", hs.reload)
 
 hs.hotkey.bind(hyper, "s", focusVSCode)
 hs.hotkey.bind(fallbackHyper, "s", focusVSCode)
+hs.hotkey.bind(hyper, "c", focusChatGPT)
+hs.hotkey.bind(fallbackHyper, "c", focusChatGPT)
 hs.hotkey.bind(hyper, "d", focusClaude)
 hs.hotkey.bind(fallbackHyper, "d", focusClaude)
 hs.hotkey.bind(hyper, "q", focusGhostty)
