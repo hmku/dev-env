@@ -51,6 +51,16 @@ Window shortcuts will not work until that permission is granted.
 - `Option` + `Q` or `Control` + `Option` + `Q`: open or focus Ghostty
 - `Option` + `Space`: open or focus Google Chrome
 
+## Auto-sync
+
+`autosync/install.sh` makes a Mac commit, rebase and push `~/dev/rl-bootcamp` (branch `harrison`) and
+`~/dev/ARENA_materials` (branch `main`) every 30 minutes. Run it once on each Mac.
+
+- It never force-pushes. On a conflict it backs out, keeps your commits and shows a notification.
+- It won't commit files over 50 MB or anything that looks like an API key.
+- Log: `~/Library/Logs/git-autosync.log`. Sync now: `autosync/autosync.sh`. Turn off: `autosync/install.sh --uninstall`.
+- Change the repo list at the top of `autosync/autosync.sh`.
+
 ## Files
 
 - `.bashrc`
@@ -60,3 +70,4 @@ Window shortcuts will not work until that permission is granted.
 - `.tmux.conf`
 - `hammerspoon/init.lua`
 - `install.sh`
+- `autosync/`
