@@ -46,7 +46,7 @@ Window shortcuts will not work until that permission is granted.
 - `Option` + `Down`: bottom half
 - `Option` + `F` or `Control` + `Option` + `F`: maximize; press again to restore the previous size
 - `Option` + `1`: reload Hammerspoon config
-- `Option` + `S` or `Control` + `Option` + `S`: open or focus ChatGPT
+- `Option` + `S` or `Control` + `Option` + `S`: open or focus VS Code
 - `Option` + `Q` or `Control` + `Option` + `Q`: open or focus Ghostty
 - `Option` + `Space`: open or focus Google Chrome
 
